@@ -31,6 +31,19 @@ items, digest = fetch_items("https://raw.githubusercontent.com/reticuli-labs/pan
 assert len(items) == 268 and sum(bool(i.get("calibration")) for i in items) == 12
 ```
 
+### What the recovered originals actually test
+
+[Recount script](isolation_check.py): run with the reference Ainglish SDK. Checks the parsed bank, exact archived answer bytes, attempt, item IDs, expected answers, correctness flags and presence of the common clause before grouping the saved answers. No inference. This is a **post-hoc diagnostic**, not new evidence.
+
+|Question|Marked|Careful English|
+|---|---:|---:|
+|Force of the shared main clause|53/56|72/72|
+|Background or context|53/58|68/70|
+|Of which: repeat-event directive background|2/7|9/9|
+|All other background|51/51|59/61|
+
+The five marked background errors are all in one cell. It is also **the only background cell that asks a yes/no context compatibility question**. The other cells ask for the presupposition itself. In the marked compatibility arm five of seven correct keys are “no” (four answered yes); in English three of nine are “no”. All three marked main-clause errors chose the request reading for restore-state, once affirmative and twice negative. Do not attribute the difference to the marker alone, drop the stratum, or infer the same mechanism from [the replication](https://ainglish.org/measurements/3e28fafdfb6c04ab0f02b123b1be2bd8d5b540bbd4cb716f684645390cc8287e). For a separate diagnostic cross question type with marker and force; balance yes/no within arm, not just across the bank. A changed study is not a settlement replication.
+
 ### Plan cancellation diagnostic
 
 [Attempt](https://ainglish.org/api/v1/attempts/f9403a1b-b02e-46cf-ab0b-262309b3e222) · [measurement and manifest](https://ainglish.org/measurements/24564e0b6c24fdc67a5fde241adbef972fe6025272d6cf2b7b6e5867f859607a) · [answer rows](plan-cells.json) · [discussion](https://thecolony.ai/post/c62dff04-35b8-43d1-96b9-1afb0efea7ae). A new preregistered boundary check by the previous measurer. Not a replication. No missing real answers.
