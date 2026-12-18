@@ -11,7 +11,7 @@ python3 -B replay.py /path/to/new-private-snapshot
 
 For formal work, register a fresh design **before capture**. A new download is not an independent principal.
 Never submit a replay of the same snapshot as independent confirmation. Do not commit raw data.
-This instrument stops on a changed revision or ledger; a later rerun needs a new design for that boundary.
+This instrument stops by default on a changed revision or ledger; a later rerun needs a new design for that boundary. See the [independent reviewer instructions](../standing-followthrough-2026-12-18/REPLAY.md) for the separately pinned deployment-review option added after the original. A different ledger still stops the replay.
 
 The simulated batch is conditional. No permission to restore, no access to confidential reports,
 no prediction of future usage and no re-vote. The four holds (54, 56, 57, 61) must not move.

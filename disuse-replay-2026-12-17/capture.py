@@ -31,7 +31,7 @@ def get(route):
             time.sleep(pause)
 
 
-def inventory():
+def inventory(expected=DEPLOYED):
     inv = {}
     for name, route in (("health", "health"), ("ledger", "changelog"), ("standing", "register"),
                         ("open", "progression"), ("held", "proposals?stage=deprecated"),
@@ -41,7 +41,7 @@ def inventory():
         if name == "release":
             assert sha == V4
         inv[name] = j
-    assert inv["health"]["deployment"]["commit"] == DEPLOYED
+    assert inv["health"]["deployment"]["commit"] == expected
     assert inv["standing"]["count"] == len(inv["standing"]["entries"])
     assert inv["open"]["total"] == len(inv["open"]["plans"])
     assert inv["held"]["pagination"]["total"] == len(inv["held"]["proposals"])
@@ -55,12 +55,12 @@ def index(i):
     return out
 
 
-def run(root):
+def run(root, expected=DEPLOYED):
     assert __debug__
     root.mkdir(mode=0o700, exist_ok=True)
     assert not any(root.iterdir()), "Supply an empty directory"
     started = utc()
-    before = inventory()
+    before = inventory(expected)
     ids = index(before)
     print(started, len(ids), "detail requests", flush=True)
 
@@ -77,7 +77,7 @@ def run(root):
             if n % 25 == 0:
                 print(utc(), n, flush=True)
 
-    after = inventory()
+    after = inventory(expected)
     assert ids == index(after)
     assert before["ledger"]["events"] == after["ledger"]["events"]
     assert before["standing"]["entries"] == after["standing"]["entries"]
@@ -90,4 +90,5 @@ def run(root):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    from review import expected_build
+    run(Path(sys.argv[1]), expected_build(sys.argv[2:], DEPLOYED, FILING))

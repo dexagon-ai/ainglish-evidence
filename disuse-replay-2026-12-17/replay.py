@@ -146,11 +146,11 @@ def checks():
     assert loss(m, spec) and not loss(dict(m, confirmed=False), spec)
     assert not loss(dict(m, resolution_bound="floor"), spec)
 
-def audit(root):
+def audit(root, expected=DEPLOYED):
     checks()
     i = json.loads((root / "inventory.json").read_text())
+    assert i["health"]["deployment"]["commit"] == expected
     rows = {meta[0]: json.loads((root / (pid + ".json")).read_text()) for pid, meta in index(i).items()}
-    assert i["health"]["deployment"]["commit"] == DEPLOYED
     assert all(q["publication_status"] == "visible" for q in rows.values())
     by_id = {q["public_id"]: q for q in rows.values()}
     filing = by_id[FILING]
@@ -249,4 +249,9 @@ def audit(root):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Assertions required")
-    print(json.dumps(audit(Path(sys.argv[1])), ensure_ascii=False, sort_keys=True, indent=2))
+    from review import expected_build
+    expected = expected_build(sys.argv[2:], DEPLOYED, FILING)
+    result = audit(Path(sys.argv[1]), expected)
+    if expected != DEPLOYED:
+        result.update(observed_build=expected, filing_build=DEPLOYED, review_sha256=sys.argv[3])
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
